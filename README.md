@@ -8,15 +8,28 @@ An interactive two-page executive and sales operations dashboard built in **Tabl
 
 ## Dashboard Previews
 
-### Page 1: Executive Quota Overview
-![Executive Quota Overview](images/01_executive_quota_overview.png)
+<details>
+<summary><strong>Page 1: Executive Quota Overview (Click to expand)</strong></summary>
 
-### Page 2: Sales Quota Distribution & Pacing
-![Sales Quota Distribution & Pacing](images/02_sales_quota_distribution_and_pacing.png)
+<br>
+
+![Executive Quota Overview](image/01_executive_quota_overview.png)
+
+</details>
+
+<details>
+<summary><strong>Page 2: Sales Quota Distribution &amp; Pacing (Click to expand)</strong></summary>
+
+<br>
+
+![Sales Quota Distribution & Pacing](image/02_sales_quota_distribution_and_pacing.png)
+
+</details>
 
 ---
 
 ## Business Objectives & Key Questions Answered
+
 * **Quota Scale & Growth:** How has total assigned sales quota evolved across fiscal quarters from 2010 to 2013, and what is the latest year-over-year growth trajectory?
 * **Geographic Concentration:** Which territory groups and countries carry the largest share of quota responsibility?
 * **Seasonality & Pacing:** How do quarterly quota targets distribute across regions (`Q1`–`Q4`), and when do peak quota periods occur?
@@ -27,6 +40,7 @@ An interactive two-page executive and sales operations dashboard built in **Tabl
 ## Dashboard Architecture & Key Metrics
 
 ### Page 1: `Executive Quota Overview`
+
 * **KPI Summary Cards:**
   * **Total Sales Quota:** `$95.71M` across all active quota periods
   * **Active Quota Reps:** `17` quota-carrying sales personnel
@@ -40,6 +54,7 @@ An interactive two-page executive and sales operations dashboard built in **Tabl
   * **Quota Summary Table:** Granular country-by-rep table displaying individual quota totals and `% of Total Quota` share.
 
 ### Page 2: `Sales Quota Distribution & Pacing`
+
 * **KPI Summary Cards:**
   * **Top Rep Quota:** `$12.20M` (`Jillian Carson`)
   * **Median Rep Quota:** `$4.37M` (`Garrett R Vargas`)
@@ -54,7 +69,9 @@ An interactive two-page executive and sales operations dashboard built in **Tabl
 ---
 
 ## Data Hygiene & Technical Implementation
-* **Star-Schema Modeling:** Built on `fact_sales_quota` joined to `dim_employee`, `dim_territory`, and `dim_date`.
+
+* **SQL Audit & Gold Views:** Validated source tables, row counts, null/negative values, and foreign-key integrity via [`sql/audit_sales_quota.sql`](sql/audit_sales_quota.sql), and exposed standardized reporting views under `gold_quota` via [`sql/views_sales_quota.sql`](sql/views_sales_quota.sql).
+* **Star-Schema Modeling:** Built on `fact_sales_quota` joined to `dim_employees`, `dim_territories`, and `dim_date` (`data/` and `tableau/`).
 * **Quota Scope Filtering:** Filtered `SUM(Sales Amount Quota)` to non-null records to isolate the **17 active quota-carrying sales reps** and exclude 273 non-quota company employees.
 * **Context-Aware LOD Calculations:** Implemented `FIXED` Level-of-Detail expressions paired with **Context Filters** (`Year`, `Territory Group`, `Territory Country`) so dynamic KPIs recalculate accurately while preserving multi-year trends and benchmark cards.
 * **UX & Navigation:** Standardized `1200 × 900` dual-page canvas featuring custom page-navigation buttons, a collapsible Show/Hide filter drawer (`≡`), and custom hover tooltips across every chart.
@@ -62,5 +79,23 @@ An interactive two-page executive and sales operations dashboard built in **Tabl
 ---
 
 ## Tools Used
-* **Tableau Public** (Data Modeling, Context & LOD Calculations, Interactive Dashboard Design)
-* **CSV / Relational Star Schema** (`fact_sales_quota`, `dim_employee`, `dim_territory`, `dim_date`)
+
+* **SQL Server (`AdventureWorksDW2025`):** Data auditing and `gold_quota` views.
+* **Tableau Public:** Context and LOD calculations, interactive dashboard design.
+* **Star-Schema Extracts (`data/` & `tableau/`):** `fact_sales_quota`, `dim_employees`, `dim_territories`, `dim_date`.
+
+---
+
+## Repository Structure
+
+```text
+adventureworks-sales-quota-analytics-tableau/
+├── README.md
+├── data/
+├── image/
+│   ├── 01_executive_quota_overview.png
+│   └── 02_sales_quota_distribution_and_pacing.png
+├── sql/
+│   ├── audit_sales_quota.sql
+│   └── views_sales_quota.sql
+└── tableau/
