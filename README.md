@@ -2,17 +2,17 @@
 
 An interactive two-page executive and sales operations dashboard built in **Tableau Public** analyzing sales quota allocation, year-over-year pacing, territory performance, and rep-level concentration across AdventureWorks' quota-carrying sales team.
 
-🔗 **[View Live Interactive Dashboard on Tableau Public](YOUR_TABLEAU_PUBLIC_LINK_HERE)**
+🔗 **[View Live Interactive Dashboard on Tableau Public](https://public.tableau.com/app/profile/meenakshi.singh1303/viz/AdventureWorks_Sales_Quota_Analytics/SalesQuotaDistributionPacing)**
 
 ---
 
 ## Dashboard Previews
 
 ### Page 1: Executive Quota Overview
-![Executive Quota Overview](01_executive_quota_overview.png)
+![Executive Quota Overview](images/01_executive_quota_overview.png)
 
 ### Page 2: Sales Quota Distribution & Pacing
-![Sales Quota Distribution & Pacing](02_sales_quota_distribution_and_pacing.png)
+![Sales Quota Distribution & Pacing](images/02_sales_quota_distribution_and_pacing.png)
 
 ---
 
