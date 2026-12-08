@@ -13,7 +13,7 @@ An interactive two-page executive and sales operations dashboard built in **Tabl
 
 <br>
 
-![Executive Quota Overview](image/01_executive_quota_overview.png)
+![Executive Quota Overview](images/01_executive_quota_overview.png)
 
 </details>
 
@@ -22,7 +22,7 @@ An interactive two-page executive and sales operations dashboard built in **Tabl
 
 <br>
 
-![Sales Quota Distribution & Pacing](image/02_sales_quota_distribution_and_pacing.png)
+![Sales Quota Distribution & Pacing](images/02_sales_quota_distribution_and_pacing.png)
 
 </details>
 
