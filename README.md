@@ -70,7 +70,7 @@ An interactive two-page executive and sales operations dashboard built in **Tabl
 
 ## Data Hygiene & Technical Implementation
 
-* **SQL Audit & Gold Views:** Validated source tables, row counts, null/negative values, and foreign-key integrity via [`sql/audit_sales_quota.sql`](sql/audit_sales_quota.sql), and exposed standardized reporting views under `gold_quota` via [`sql/views_sales_quota.sql`](sql/views_sales_quota.sql).
+* **Pre-Build Table Audit & Gold Views:** Ran pre-build data quality checks on source tables first [`sql/audit_sales_quota.sql`](sql/audit_sales_quota.sql) to verify row counts, null/negative values, and foreign-key integrity before creating the standardized reporting views under `gold_quota` [`sql/views_sales_quota.sql`](sql/views_sales_quota.sql)
 * **Star-Schema Modeling:** Built on `fact_sales_quota` joined to `dim_employees`, `dim_territories`, and `dim_date` (`data/` and `tableau/`).
 * **Quota Scope Filtering:** Filtered `SUM(Sales Amount Quota)` to non-null records to isolate the **17 active quota-carrying sales reps** and exclude 273 non-quota company employees.
 * **Context-Aware LOD Calculations:** Implemented `FIXED` Level-of-Detail expressions paired with **Context Filters** (`Year`, `Territory Group`, `Territory Country`) so dynamic KPIs recalculate accurately while preserving multi-year trends and benchmark cards.
